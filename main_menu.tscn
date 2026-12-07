@@ -1,0 +1,260 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_menu_script"]
+[ext_resource type="Texture2D" path="res://sprites/ui/main_menu_bg.jpg" id="2_bg_tex"]
+[ext_resource type="Texture2D" path="res://sprites/ui/game_logo.png" id="3_logo_tex"]
+[ext_resource type="Texture2D" path="res://sprites/ui/btn_play.png" id="4_btn_play"]
+[ext_resource type="Texture2D" path="res://sprites/ui/btn_settings.png" id="5_btn_settings"]
+[ext_resource type="Texture2D" path="res://sprites/ui/btn_quit.png" id="6_btn_quit"]
+[ext_resource type="Texture2D" path="res://sprites/ui/settings_panel.png" id="7_settings_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_slider_track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.22, 0.85, 0.92, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill_hl"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36, 0.96, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_close_normal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_hover"]
+bg_color = Color(0.3, 0.95, 1, 0.22)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 1, 1, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_pressed"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg_tex")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.25)
+
+[node name="LogoTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 42.0
+offset_right = 260.0
+offset_bottom = 222.0
+grow_horizontal = 2
+pivot_offset = Vector2(260, 90)
+texture = ExtResource("3_logo_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -80.0
+offset_right = 220.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainButtons" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="CenterContainer/MainButtons"]
+custom_minimum_size = Vector2(170, 106)
+layout_mode = 2
+size_flags_horizontal = 4
+pivot_offset = Vector2(85, 53)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingButton" type="TextureButton" parent="CenterContainer/MainButtons"]
+custom_minimum_size = Vector2(170, 106)
+layout_mode = 2
+size_flags_horizontal = 4
+pivot_offset = Vector2(85, 53)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_btn_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/MainButtons"]
+custom_minimum_size = Vector2(170, 106)
+layout_mode = 2
+size_flags_horizontal = 4
+pivot_offset = Vector2(85, 53)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_btn_quit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsBackdrop" type="ColorRect" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.62)
+
+[node name="SettingsPanel" type="Control" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -234.0
+offset_right = 184.0
+offset_bottom = 234.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(184, 234)
+
+[node name="PanelArt" type="TextureRect" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_settings_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 84.0
+offset_right = 368.0
+offset_bottom = 119.0
+pivot_offset = Vector2(17.5, 17.5)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_close_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_close_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_close_normal")
+
+[node name="MasterSlider" type="HSlider" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 171.0
+offset_right = 297.0
+offset_bottom = 195.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_slider_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill_hl")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 205.0
+offset_right = 300.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.28, 0.88, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicSlider" type="HSlider" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 281.0
+offset_right = 297.0
+offset_bottom = 305.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_slider_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill_hl")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="SettingsOverlay/SettingsPanel"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 315.0
+offset_right = 300.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.28, 0.88, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "100%"
+horizontal_alignment = 2

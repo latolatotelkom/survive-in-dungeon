@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://heal_spell.gd" id="1_heal_script"]
+[ext_resource type="Texture2D" path="res://sprites/ui/item_health.png" id="2_health_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heal"]
+radius = 22.0
+
+[node name="HealSpell" type="Area2D" groups=["heal_spells"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_heal_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_heal")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="GlowAura" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.25, 0.3, 0.28)
+polygon = PackedVector2Array(-15, 0, -11, -11, 0, -15, 11, -11, 15, 0, 11, 11, 0, 15, -11, 11)
+
+[node name="HealthSprite" type="Sprite2D" parent="Visual"]
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_health_tex")
+
+[node name="ArrowIndicator" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-6, -26, 6, -26, 0, -16)
+
+[node name="PromptLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = 12.0
+offset_right = 75.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.5, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "[E] Ambil Health (+30 HP)"
+horizontal_alignment = 1

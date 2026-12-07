@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://wr8o85o4kxkl"]
+
+[ext_resource type="Script" uid="uid://cquy2owdtuftx" path="res://rayyan_movement.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://xjqfa5vbcnnm" path="res://rayyan_interaction.gd" id="2_interaction"]
+[ext_resource type="Texture2D" uid="uid://dpkfgr7pqnp5q" path="res://sprites/player/player_down.png" id="3_tex_down"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 9.0
+height = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
+radius = 50.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword"]
+size = Vector2(30, 16)
+
+[node name="rayyan_body" type="CharacterBody2D" unique_id=1373680972 groups=["player"]]
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="EnergyFullAura" type="Polygon2D" parent="." unique_id=1784520196]
+visible = false
+color = Color(0.15, 0.85, 1, 0.4)
+polygon = PackedVector2Array(-20, 0, -14, -14, 0, -20, 14, -14, 20, 0, 14, 14, 0, 20, -14, 14)
+
+[node name="SpinWhirlwind" type="Node2D" parent="." unique_id=1034963297]
+visible = false
+
+[node name="WhirlwindOuter" type="Polygon2D" parent="SpinWhirlwind" unique_id=2000888829]
+color = Color(0.3, 0.85, 1, 0.4)
+polygon = PackedVector2Array(-32, 0, -23, -23, 0, -32, 23, -23, 32, 0, 23, 23, 0, 32, -23, 23)
+
+[node name="WhirlwindInner" type="Polygon2D" parent="SpinWhirlwind" unique_id=306629438]
+color = Color(1, 1, 1, 0.6)
+polygon = PackedVector2Array(-25, -5, -5, -25, 25, -5, 5, 25)
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1443605668]
+texture_filter = 1
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("3_tex_down")
+
+[node name="rayyan_collision" type="CollisionShape2D" parent="." unique_id=965700333]
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=2131640154]
+collision_layer = 2
+script = ExtResource("2_interaction")
+
+[node name="InteractionShape" type="CollisionShape2D" parent="InteractionArea" unique_id=122586265]
+shape = SubResource("CircleShape2D_interaction")
+
+[node name="SwordPivot" type="Node2D" parent="." unique_id=287609455]
+
+[node name="SwordArea" type="Area2D" parent="SwordPivot" unique_id=2115076818 groups=["player_sword"]]
+visible = false
+position = Vector2(18, 0)
+collision_layer = 0
+collision_mask = 7
+monitoring = false
+
+[node name="SwordCollision" type="CollisionShape2D" parent="SwordPivot/SwordArea" unique_id=798834882]
+shape = SubResource("RectangleShape2D_sword")
+
+[node name="SwordSlash" type="Polygon2D" parent="SwordPivot/SwordArea" unique_id=1126432051]
+visible = false
+color = Color(0.7, 0.9, 1, 0.6)
+polygon = PackedVector2Array(-10, -18, 14, -14, 20, 0, 14, 14, -10, 18, 4, 0)
+
+[node name="SwordBlade" type="Polygon2D" parent="SwordPivot/SwordArea" unique_id=1129800301]
+color = Color(0.85, 0.92, 1, 1)
+polygon = PackedVector2Array(-10, -2.5, 8, -2.5, 15, 0, 8, 2.5, -10, 2.5)
+
+[node name="SwordEdge" type="Polygon2D" parent="SwordPivot/SwordArea" unique_id=1119920770]
+polygon = PackedVector2Array(-8, -0.6, 13, 0, -8, 0.6)
+
+[node name="SwordGuard" type="Polygon2D" parent="SwordPivot/SwordArea" unique_id=982663130]
+color = Color(0.95, 0.75, 0.2, 1)
+polygon = PackedVector2Array(-11, -5.5, -9, -5.5, -9, 5.5, -11, 5.5)
+
+[node name="SwordHilt" type="Polygon2D" parent="SwordPivot/SwordArea" unique_id=1951814817]
+color = Color(0.45, 0.25, 0.15, 1)
+polygon = PackedVector2Array(-16, -1.5, -11, -1.5, -11, 1.5, -16, 1.5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=773181230]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

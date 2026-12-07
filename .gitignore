@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported build artifacts (tidak perlu di-push ke repo source code)
+build/
+__pycache__/

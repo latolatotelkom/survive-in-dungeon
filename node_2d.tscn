@@ -1,0 +1,849 @@
+[gd_scene format=3 uid="uid://dembqowr7scyn"]
+
+[ext_resource type="PackedScene" uid="uid://wr8o85o4kxkl" path="res://rayyan_player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://enemy_spawner.gd" id="2_enemy_spawner"]
+[ext_resource type="Script" path="res://gold_spawner.gd" id="3_gold_spawner"]
+[ext_resource type="Script" path="res://heal_spawner.gd" id="4_heal_spawner"]
+[ext_resource type="Script" path="res://hud.gd" id="5_hud"]
+[ext_resource type="Shader" path="res://spotlight_transition.gdshader" id="6_shader"]
+[ext_resource type="Script" path="res://spotlight_transition.gd" id="7_transition_script"]
+[ext_resource type="Texture2D" path="res://sprites/environment/floor_tile.png" id="8_floor_tex"]
+[ext_resource type="Script" path="res://background_floor.gd" id="9_floor_script"]
+[ext_resource type="Script" path="res://boss_spawner.gd" id="10_boss_spawner"]
+[ext_resource type="Texture2D" path="res://sprites/ui/hp_bar_under.png" id="11_hp_under"]
+[ext_resource type="Texture2D" path="res://sprites/ui/hp_bar_fill.png" id="12_hp_fill"]
+[ext_resource type="Texture2D" path="res://sprites/ui/hp_bar_over.png" id="13_hp_over"]
+[ext_resource type="Texture2D" path="res://sprites/ui/energy_bar_under.png" id="14_en_under"]
+[ext_resource type="Texture2D" path="res://sprites/ui/energy_bar_fill.png" id="15_en_fill"]
+[ext_resource type="Texture2D" path="res://sprites/ui/energy_bar_over.png" id="16_en_over"]
+[ext_resource type="Texture2D" path="res://sprites/ui/pause_panel_bg.png" id="17_pause_bg"]
+[ext_resource type="Texture2D" path="res://sprites/ui/pause_btn_resume.png" id="18_pause_resume"]
+[ext_resource type="Texture2D" path="res://sprites/ui/pause_btn_settings.png" id="19_pause_settings"]
+[ext_resource type="Texture2D" path="res://sprites/ui/pause_btn_quit.png" id="20_pause_quit"]
+[ext_resource type="Texture2D" path="res://sprites/ui/settings_panel.png" id="21_settings_panel"]
+[ext_resource type="Shader" path="res://damage_vignette.gdshader" id="22_vignette_shader"]
+[ext_resource type="Texture2D" path="res://sprites/ui/defeat_title.png" id="23_defeat_title"]
+[ext_resource type="Texture2D" path="res://sprites/ui/defeat_btn_quit.png" id="24_defeat_quit"]
+[ext_resource type="Texture2D" path="res://sprites/ui/defeat_btn_restart.png" id="25_defeat_restart"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spotlight"]
+shader = ExtResource("6_shader")
+shader_parameter/player_screen_pos = Vector2(0.5, 0.5)
+shader_parameter/spotlight_radius = 0.085
+shader_parameter/feather = 0.03
+shader_parameter/darkness_alpha = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_damage_vignette"]
+shader = ExtResource("22_vignette_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/vignette_color = Color(0.88, 0.04, 0.08, 1)
+shader_parameter/inner_radius = 0.3
+shader_parameter/outer_radius = 0.78
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.2, 0.1, 0.1, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.2, 0.85, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_energy_bg"]
+bg_color = Color(0.08, 0.12, 0.2, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_energy_fill"]
+bg_color = Color(0.1, 0.7, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gold_radar_bg"]
+bg_color = Color(0.1, 0.1, 0.12, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.1, 0.6)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heal_radar_bg"]
+bg_color = Color(0.08, 0.12, 0.08, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.9, 0.4, 0.7)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_panel"]
+bg_color = Color(0.06, 0.04, 0.06, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.75, 0.25, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_bg"]
+bg_color = Color(0.12, 0.05, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.65, 0.2, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(0.85, 0.15, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover_bg"]
+bg_color = Color(0.08, 0.08, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.2, 0.2, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_defeat_banner"]
+bg_color = Color(0.05, 0.04, 0.08, 0.92)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.14, 0.2, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_bg"]
+bg_color = Color(0.07, 0.09, 0.14, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.75, 0.9, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pause_close"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_close_hover"]
+bg_color = Color(0.3, 0.95, 1, 0.22)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 1, 1, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_close_pressed"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_slider_track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.22, 0.85, 0.92, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill_hl"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36, 0.96, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_btn_normal"]
+bg_color = Color(0.12, 0.16, 0.24, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.75, 0.9, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_btn_hover"]
+bg_color = Color(0.18, 0.28, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.9, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Node2D" type="Node2D" unique_id=1146836253]
+position = Vector2(2, 4)
+
+[node name="BackgroundFloor" type="Sprite2D" parent="."]
+z_index = -100
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_floor_tex")
+region_enabled = true
+region_rect = Rect2(-4000, -4000, 8000, 8000)
+script = ExtResource("9_floor_script")
+
+[node name="rayyan_player" parent="." unique_id=1594219999 instance=ExtResource("1_player")]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("2_enemy_spawner")
+
+[node name="SpawnTimer" type="Timer" parent="EnemySpawner"]
+wait_time = 3.0
+autostart = true
+
+[node name="GoldContainer" type="Node2D" parent="."]
+
+[node name="GoldSpawner" type="Node2D" parent="."]
+script = ExtResource("3_gold_spawner")
+
+[node name="HealContainer" type="Node2D" parent="."]
+
+[node name="HealSpawner" type="Node2D" parent="."]
+script = ExtResource("4_heal_spawner")
+
+[node name="SpawnTimer" type="Timer" parent="HealSpawner"]
+wait_time = 10.0
+autostart = true
+
+[node name="BossSpawner" type="Node2D" parent="."]
+script = ExtResource("10_boss_spawner")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("5_hud")
+
+[node name="DamageVignette" type="ColorRect" parent="HUD"]
+material = SubResource("ShaderMaterial_damage_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TopLeftUI" type="VBoxContainer" parent="HUD"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 320.0
+offset_bottom = 220.0
+theme_override_constants/separation = 4
+
+[node name="HPContainer" type="Control" parent="HUD/TopLeftUI"]
+custom_minimum_size = Vector2(210, 61)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="BarUnder" type="TextureRect" parent="HUD/TopLeftUI/HPContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_hp_under")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HPBar" type="TextureProgressBar" parent="HUD/TopLeftUI/HPContainer"]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 11.0
+offset_right = 195.0
+offset_bottom = 27.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("12_hp_fill")
+
+[node name="BarOver" type="TextureRect" parent="HUD/TopLeftUI/HPContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_hp_over")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HPLabel" type="Label" parent="HUD/TopLeftUI/HPContainer"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "health  100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EnergyContainer" type="Control" parent="HUD/TopLeftUI"]
+custom_minimum_size = Vector2(210, 61)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="BarUnder" type="TextureRect" parent="HUD/TopLeftUI/EnergyContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_en_under")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyBar" type="TextureProgressBar" parent="HUD/TopLeftUI/EnergyContainer"]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 11.0
+offset_right = 195.0
+offset_bottom = 27.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("15_en_fill")
+
+[node name="BarOver" type="TextureRect" parent="HUD/TopLeftUI/EnergyContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_en_over")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyLabel" type="Label" parent="HUD/TopLeftUI/EnergyContainer"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "energy  100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SkillReadyBadge" type="Label" parent="HUD/TopLeftUI"]
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.4, 0.8, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "⚡ SKILL BERPUTAR SIAP! [Q / KLIK KANAN]"
+
+[node name="GoldLabel" type="Label" parent="HUD/TopLeftUI"]
+theme_override_font_sizes/font_size = 13
+text = "🪙 Gold Tersimpan: 0"
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopLeftUI"]
+theme_override_font_sizes/font_size = 13
+text = "⚔️ Musuh Dikalahkan: 0"
+
+[node name="TopCenterUI" type="VBoxContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 14.0
+offset_right = 140.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="RadarContainer" type="VBoxContainer" parent="HUD/TopCenterUI"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GoldRadarPanel" type="Panel" parent="HUD/TopCenterUI/RadarContainer"]
+custom_minimum_size = Vector2(280, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gold_radar_bg")
+
+[node name="RadarLabel" type="Label" parent="HUD/TopCenterUI/RadarContainer/GoldRadarPanel"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -11.0
+offset_right = 230.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "🪙 Gold: --"
+
+[node name="ArrowPivot" type="Node2D" parent="HUD/TopCenterUI/RadarContainer/GoldRadarPanel"]
+position = Vector2(256, 13)
+
+[node name="Arrow" type="Polygon2D" parent="HUD/TopCenterUI/RadarContainer/GoldRadarPanel/ArrowPivot"]
+color = Color(1, 0.85, 0.1, 1)
+polygon = PackedVector2Array(-7, -5, 7, 0, -7, 5, -3, 0)
+
+[node name="HealRadarPanel" type="Panel" parent="HUD/TopCenterUI/RadarContainer"]
+custom_minimum_size = Vector2(280, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_heal_radar_bg")
+
+[node name="RadarLabel" type="Label" parent="HUD/TopCenterUI/RadarContainer/HealRadarPanel"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -11.0
+offset_right = 230.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "💚 Heal Spell: --"
+
+[node name="ArrowPivot" type="Node2D" parent="HUD/TopCenterUI/RadarContainer/HealRadarPanel"]
+position = Vector2(256, 13)
+
+[node name="Arrow" type="Polygon2D" parent="HUD/TopCenterUI/RadarContainer/HealRadarPanel/ArrowPivot"]
+color = Color(0.2, 1, 0.45, 1)
+polygon = PackedVector2Array(-7, -5, 7, 0, -7, 5, -3, 0)
+
+[node name="NotifLabel" type="Label" parent="HUD/TopCenterUI"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "✨ Notifikasi"
+horizontal_alignment = 1
+
+[node name="BossBarContainer" type="Panel" parent="HUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 104.0
+offset_right = 190.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_boss_panel")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BossBarContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = -12.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="BossNameLabel" type="Label" parent="HUD/BossBarContainer/VBox"]
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "👑 LORD REAPER (BOSS)"
+horizontal_alignment = 1
+
+[node name="BossHPBar" type="ProgressBar" parent="HUD/BossBarContainer/VBox"]
+custom_minimum_size = Vector2(356, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_boss_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
+value = 100.0
+show_percentage = false
+
+[node name="BossHPLabel" type="Label" parent="HUD/BossBarContainer/VBox/BossHPBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "HP: 70 / 70"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -34.0
+offset_right = 420.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = "Gerak: WASD | Tebas: Klik Kiri | Dash: SHIFT | Skill Berputar: Q / Klik Kanan | Ambil: E | Jeda: ESC"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseBackdrop" type="ColorRect" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.62)
+
+[node name="PausePanel" type="Control" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -234.0
+offset_right = 184.0
+offset_bottom = 234.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(184, 234)
+
+[node name="PanelArt" type="TextureRect" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_pause_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 84.0
+offset_right = 368.0
+offset_bottom = 119.0
+pivot_offset = Vector2(17.5, 17.5)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_close")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_close_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_close_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_close")
+
+[node name="ResumeBtn" type="TextureButton" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 125.0
+offset_right = 336.0
+offset_bottom = 226.0
+pivot_offset = Vector2(152, 50.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_pause_resume")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsBtn" type="TextureButton" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 226.0
+offset_right = 336.0
+offset_bottom = 328.0
+pivot_offset = Vector2(152, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("19_pause_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitBtn" type="TextureButton" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 328.0
+offset_right = 336.0
+offset_bottom = 429.0
+pivot_offset = Vector2(152, 50.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("20_pause_quit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="InGameSettingsPanel" type="Control" parent="HUD/PauseOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -234.0
+offset_right = 184.0
+offset_bottom = 234.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(184, 234)
+
+[node name="PanelArt" type="TextureRect" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("21_settings_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 84.0
+offset_right = 368.0
+offset_bottom = 119.0
+pivot_offset = Vector2(17.5, 17.5)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_close")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_close_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_close_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_close")
+
+[node name="MasterSlider" type="HSlider" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 171.0
+offset_right = 297.0
+offset_bottom = 195.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_slider_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill_hl")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 205.0
+offset_right = 300.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.28, 0.88, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicSlider" type="HSlider" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 281.0
+offset_right = 297.0
+offset_bottom = 305.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_slider_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill_hl")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="HUD/PauseOverlay/InGameSettingsPanel"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 315.0
+offset_right = 300.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.28, 0.88, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "100%"
+horizontal_alignment = 2
+
+[node name="GameOverPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.06, 0.76)
+
+[node name="BannerStrip" type="Panel" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -138.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_defeat_banner")
+
+[node name="DefeatTitle" type="TextureRect" parent="HUD/GameOverPanel/BannerStrip"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -112.0
+offset_right = 490.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(490, 99)
+mouse_filter = 2
+texture = ExtResource("23_defeat_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FinalStats" type="Label" parent="HUD/GameOverPanel/BannerStrip"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "| KAMU GUGUR DI DUNGEON  •  GOLD: 0 🪙  •  MUSUH DITUMPAS: 0 ⚔️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuBtn" type="TextureButton" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -148.0
+offset_right = 254.0
+offset_bottom = -30.0
+grow_vertical = 0
+pivot_offset = Vector2(95, 59)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("24_defeat_quit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RestartBtn" type="TextureButton" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -254.0
+offset_top = -148.0
+offset_right = -64.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(95, 59)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("25_defeat_restart")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SceneTransition" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="SpotlightOverlay" type="ColorRect" parent="SceneTransition"]
+material = SubResource("ShaderMaterial_spotlight")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("7_transition_script")

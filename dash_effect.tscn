@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bnc0hbq4sxgx7"]
+
+[ext_resource type="Script" path="res://dash_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/effects/dash/dash_frame_0.png" id="2_frame0"]
+
+[node name="DashEffect" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_frame0")
